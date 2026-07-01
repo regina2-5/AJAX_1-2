@@ -1,0 +1,10 @@
+/*
+ *= require_tree .
+ *= require_self
+ */
+
+body { padding-bottom: 40px; }
+
+.email-item { cursor: pointer; }
+.email-item.selected { background-color: #e9ecef; }
+.email-item .btn { pointer-events: auto; }

@@ -1,0 +1,11 @@
+// Toggle visual state in the list
+var el = $("#email_<%= @email.id %>");
+if (<%= @email.read? %>) {
+  el.removeClass('font-weight-bold');
+} else {
+  el.addClass('font-weight-bold');
+}
+// If selected email is visible, re-render it to update button text
+if ( $("#selected-email").find('#email-<%= @email.id %>').length > 0 ) {
+  $("#selected-email").html("<%= j render partial: 'show', locals: { email: @email } %>");
+}

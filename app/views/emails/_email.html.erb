@@ -1,0 +1,14 @@
+<div id="email_<%= email.id %>" class="list-group-item list-group-item-action email-item <%= email.read? ? '' : 'font-weight-bold' %>" data-id="<%= email.id %>" data-url="<%= email_path(email, format: :js) %>">
+  <%= link_to email.object, email_path(email), remote: true, class: 'stretched-link' %>
+  <div class="d-flex justify-content-between">
+    <small class="text-muted"><%= time_ago_in_words(email.created_at) %> ago</small>
+    <div>
+      <%= link_to 'Supprimer', email_path(email), method: :delete, remote: true, class: 'btn btn-sm btn-outline-danger' %>
+      <% if email.read? %>
+        <%= link_to 'Marquer comme non-lu', toggle_read_email_path(email), method: :patch, remote: true, class: 'btn btn-sm btn-outline-secondary' %>
+      <% else %>
+        <%= link_to 'Marquer comme lu', toggle_read_email_path(email), method: :patch, remote: true, class: 'btn btn-sm btn-outline-secondary' %>
+      <% end %>
+    </div>
+  </div>
+</div>

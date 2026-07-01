@@ -1,0 +1,7 @@
+// Render selected email in right column
+$("#selected-email").html("<%= j render partial: 'show', locals: { email: @email } %>");
+// Update the list item visual state to mark as read
+$("#email_<%= @email.id %>").removeClass('font-weight-bold');
+// Highlight the selected email in the list
+$(".email-item.selected").removeClass('selected');
+$("#email_<%= @email.id %>").addClass('selected');

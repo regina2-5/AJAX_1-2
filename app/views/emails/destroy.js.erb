@@ -1,0 +1,6 @@
+// Remove the email item from the list
+$("#email_<%= @email.id %>").remove();
+// If it was shown on the right, clear the selected panel
+if ( $("#selected-email").find('#email-<%= @email.id %>').length > 0 ) {
+  $("#selected-email").html('');
+}

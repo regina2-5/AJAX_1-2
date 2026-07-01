@@ -1,0 +1,9 @@
+.bundle
+/log
+/tmp
+/db/*.sqlite3
+/node_modules
+.byebug_history
+
+# Ignore master key for decrypting credentials and more.
+/config/master.key
