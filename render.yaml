@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: semaine9-jour34
+    env: ruby
+    plan: free
+    buildCommand: ./bin/render-build.sh
+    startCommand: bundle exec puma -C config/puma.rb
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_SERVE_STATIC_FILES
+        value: true
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: semaine9-jour34-db
+          property: connectionString
+
+databases:
+  - name: semaine9-jour34-db
+    plan: free
+    databaseName: semaine9_jour34_production
+    user: semaine9_jour34
